@@ -6,13 +6,10 @@ app = Flask(__name__)
 UPLOAD_FOLDER = 'uploads'
 Path(UPLOAD_FOLDER).mkdir(exist_ok=True)
 
-# ==========================================
-# 🚀 STABLE v1 CONFIGURATION
-# ==========================================
-# Apni Bilkul Nayi API Key yahan sahi se quotes mein likhein
+
 API_KEY = "Enter Your API"
 
-# Forced v1 Stable Endpoint
+
 MODEL_NAME = "gemini-2.0-flash-lite"
 API_URL = f"https://generativelanguage.googleapis.com/v1/models/{MODEL_NAME}:generateContent?key={API_KEY}"
 
@@ -27,10 +24,10 @@ def generate():
         return jsonify({'success': False, 'error': 'No image selected'}), 400
 
     try:
-        # Image process (Base64)
+       
         image_data = base64.b64encode(file.read()).decode('utf-8')
         
-        # Standard Payload
+       
         payload = {
             "contents": [{
                 "parts": [
@@ -45,7 +42,7 @@ def generate():
             }]
         }
 
-        # Request with timeout
+        
         response = requests.post(API_URL, json=payload, timeout=30)
         result = response.json()
 
