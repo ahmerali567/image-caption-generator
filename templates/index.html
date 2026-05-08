@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Caption Generator - Professional Image Captions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="url(#gradient)"/>
+                        <path d="M20 12L25 17L20 22L15 17L20 12Z" fill="white" opacity="0.9"/>
+                        <path d="M12 20L17 25L22 20L17 15L12 20Z" fill="white" opacity="0.7"/>
+                        <path d="M23 20L28 25L23 30L18 25L23 20Z" fill="white" opacity="0.7"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#667eea"/>
+                                <stop offset="100%" stop-color="#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h1>CaptionAI</h1>
+                </div>
+                <p class="tagline">Transform images into perfect captions with AI</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="content-grid">
+                <div class="upload-section">
+                    <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-content">
+                            <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                            <h3>Upload Your Image</h3>
+                            <p>Click to browse</p>
+                            <span class="file-types">Supports: JPG, PNG, GIF, WebP</span>
+                            <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFile(this)">
+                        </div>
+                    </div>
+
+                    <div class="image-preview hidden" id="imagePreview">
+                        <img id="previewImg" src="" alt="Preview" style="max-width: 100%; border-radius: 8px;">
+                    </div>
+
+                    <button class="generate-btn" id="generateBtn" onclick="generateCaptions()">
+                        <span>Generate Captions</span>
+                    </button>
+                </div>
+
+                <div class="captions-section" id="captionsSection">
+                    <div class="section-header">
+                        <h3>Result</h3>
+                    </div>
+                    <div id="captionsContainer" style="padding: 20px; font-family: 'Poppins';"></div>
+                </div>
+            </div>
+        </main>
+
+        <div class="loading-overlay hidden" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Analyzing image & generating captions...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
