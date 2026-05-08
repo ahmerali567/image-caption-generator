@@ -10,7 +10,7 @@ Path(UPLOAD_FOLDER).mkdir(exist_ok=True)
 # 🚀 STABLE v1 CONFIGURATION
 # ==========================================
 # Apni Bilkul Nayi API Key yahan sahi se quotes mein likhein
-API_KEY = "AIzaSyDpfFD1M7MBQCbJ2jD27H5Pq5szeSDHs0Y"
+API_KEY = "Enter Your API"
 
 # Forced v1 Stable Endpoint
 MODEL_NAME = "gemini-2.0-flash-lite"
